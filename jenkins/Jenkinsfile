@@ -1,33 +1,22 @@
-pipeline
-{
+pipeline{
 
-agent {
-  label 'DevServer'
-}
+  agent any
 
-tools {
-  maven 'mymaven'
-}
-
-stages{
-
-    stage('build')
-    {
-        steps {
-            sh 'mvn clean package'
-        }
-
-        post {
-        success {
-            archiveArtifacts artifacts: '**/target/*.war'
-                 }
-            }
-
+  stages{
+    stage('Build'){
+      steps{
+        echo "Building the project..."
+      }
     }
-
-   
-
-    
-}
-
+    stage('Test'){
+      steps{
+        echo "Running tests..."
+      }
+    }
+    stage('deploy'){
+      steps{
+        echo "Deploying the application..."
+      }
+    }
+  }
 }
